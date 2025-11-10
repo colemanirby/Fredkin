@@ -24,9 +24,7 @@ fn main() {
 
     let storage_directory: &String = args.get(1).unwrap();
 
-    let start = Instant::now();
-
-    println!("start time: {start:?}");
+    // println!("start time: {start:?}");
 
     simple_logging::log_to_file("fredkin_logs.log", LevelFilter::Info).unwrap();
 
@@ -79,7 +77,10 @@ fn main() {
             
                 while is_alive {
                     let random_index = rng.gen_range(0..current_size - 2);
+                    let start = Instant::now();
                     is_alive = evolve_chain(&mut spin_chain.chain, random_index, current_size);
+                    // let end = Instant::now();
+                    println!("{:?}",start.elapsed());
                     step_count += 1;
                 }
                 update_run_data(&mut run_data, current_size, step_count); 
